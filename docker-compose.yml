@@ -1,0 +1,45 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - frontend
+      - backend
+
+  web:
+    image: nginx
+    ports:
+      - "80:80"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    networks:
+      frontend:
+        ipv4_address: 172.20.0.10
+      backend:
+        ipv4_address: 172.20.0.11
+
+  db:
+    image: postgres
+    ports:
+      - "5432:5432"
+    networks:
+      - frontend
+      - backend
+
+  redis:
+    image: redis
+    ports:
+      - "6379:6379"
+    networks:
+      - backend
+
+networks:
+  frontend:
+  backend:
