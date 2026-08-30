@@ -68,12 +68,6 @@ Any service that defines a `profiles` list is only included when it matches the 
 
 Each service node is rendered with richer service identity details, e.g.:
 
-```mermaid
-flowchart TD
-  subgraph frontend ["frontend Network"]
-    api["<b>api</b><br><small>🔨 Source Build</small>"]
-  end
-```
 
 Services display:
 
@@ -133,12 +127,12 @@ node src/index.js -f docker-compose.yml --profile production
 ```text
 flowchart TD
   subgraph frontend ["frontend Network"]
-    api["<b>api</b><br><small>🔨 Source Build</small>"]
-    web["<b>web</b><br><small>📦 nginx</small>"]
+    api["<b>api</b><br><small> Source Build</small>"]
+    web["<b>web</b><br><small> nginx</small>"]
     db["<b>db</b><br><small>📦 postgres</small>"]
   end
   subgraph backend ["backend Network"]
-    redis["<b>redis</b><br><small>📦 redis</small>"]
+    redis["<b>redis</b><br><small> redis</small>"]
   end
   api --> db
   api --> redis
@@ -147,7 +141,7 @@ flowchart TD
 
   style db fill:#ffdddd,stroke:#ff5555,stroke-width:2px;
 
-⚠️ ARCHITECTURAL INSIGHTS:
+ ARCHITECTURAL INSIGHTS:
 - [HIGH] network_isolation [db]: Database-like service "db" is exposed on the frontend network or public ports, which violates isolation best practices.
 ```
 
