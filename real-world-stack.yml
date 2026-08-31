@@ -1,0 +1,77 @@
+[
+  {
+    "name": "reverse-proxy",
+    "image": "nginx:stable",
+    "networks": [
+      "frontend"
+    ],
+    "ports": [
+      "80:80",
+      "443:443"
+    ],
+    "summary": "Ingress and TLS termination",
+    "status": "[OK]",
+    "tag": "[Proxy]",
+    "containerName": "reverse-proxy",
+    "volumeMounts": [
+      "./nginx.conf"
+    ],
+    "restartPolicy": "unless-stopped"
+  },
+  {
+    "name": "web-frontend",
+    "image": "node:20-alpine",
+    "networks": [
+      "frontend",
+      "backend"
+    ],
+    "ports": [
+      "3000:3000"
+    ],
+    "summary": "User-facing application UI",
+    "status": "[OK]",
+    "tag": "[Node]",
+    "containerName": "web-frontend",
+    "volumeMounts": [
+      "./src"
+    ],
+    "restartPolicy": "unless-stopped"
+  },
+  {
+    "name": "api-gateway",
+    "image": "ghcr.io/acme/api-gateway:latest",
+    "networks": [
+      "backend"
+    ],
+    "ports": [
+      "8080:8080"
+    ],
+    "summary": "Routes and secures API traffic",
+    "status": "[WARN]",
+    "tag": "[Gateway]",
+    "containerName": "api-gateway",
+    "volumeMounts": [
+      "./config"
+    ],
+    "restartPolicy": "unless-stopped"
+  },
+  {
+    "name": "order-db",
+    "image": "postgres:16-alpine",
+    "networks": [
+      "backend",
+      "frontend"
+    ],
+    "ports": [
+      "5432:5432"
+    ],
+    "summary": "Persistent order storage",
+    "status": "[OK]",
+    "tag": "[Postgres]",
+    "containerName": "order-db",
+    "volumeMounts": [
+      "db-data"
+    ],
+    "restartPolicy": "always"
+  }
+]

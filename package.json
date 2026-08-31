@@ -10,6 +10,7 @@
     "check": "node src/index.js docker-compose.yml"
   },
   "dependencies": {
+    "neo-blessed": "^0.2.0",
     "yaml": "^2.6.0"
   }
 }

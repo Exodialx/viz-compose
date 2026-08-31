@@ -5,12 +5,54 @@ import { parseServices } from './parser.js';
 import { compileMermaid } from './compiler.js';
 import { analyzeArchitecture } from './analyzer.js';
 
+function applyInlineEnvVars(argv) {
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    let rawValue = null;
+
+    if (arg === '--env' || arg === '-e') {
+      rawValue = argv[index + 1];
+      if (rawValue) {
+        index += 1;
+      }
+    } else if (arg.startsWith('--env=')) {
+      rawValue = arg.slice('--env='.length);
+    } else if (arg.startsWith('-e=')) {
+      rawValue = arg.slice('-e='.length);
+    } else if (arg.includes('=') && !arg.startsWith('-')) {
+      rawValue = arg;
+    }
+
+    if (!rawValue) {
+      continue;
+    }
+
+    const equalsIndex = rawValue.indexOf('=');
+    if (equalsIndex <= 0) {
+      continue;
+    }
+
+    const key = rawValue.slice(0, equalsIndex);
+    const value = rawValue.slice(equalsIndex + 1);
+    process.env[key] = value;
+  }
+}
+
 function parseCliArgs(argv) {
   const filePaths = [];
   let activeProfile = null;
 
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
+
+    if (arg === '--env' || arg === '-e') {
+      index += 1;
+      continue;
+    }
+
+    if (arg.startsWith('--env=') || arg.startsWith('-e=')) {
+      continue;
+    }
 
     if (arg === '-f' || arg === '--file') {
       const nextValue = argv[index + 1];
@@ -66,7 +108,9 @@ function formatWarning(warning) {
 }
 
 async function main() {
-  const cliArgs = parseCliArgs(process.argv.slice(2));
+  const cliArgsInput = process.argv.slice(2);
+  applyInlineEnvVars(cliArgsInput);
+  const cliArgs = parseCliArgs(cliArgsInput);
 
   try {
     const composeData = await readComposeFile(cliArgs.filePaths);

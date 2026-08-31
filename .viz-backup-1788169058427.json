@@ -1,0 +1,94 @@
+{
+  "services": [
+    {
+      "name": "api",
+      "image": "n/a",
+      "networks": [
+        "frontend",
+        "backend"
+      ],
+      "ports": [
+        "8080:80"
+      ],
+      "summary": "Service api",
+      "status": "[OK]",
+      "tag": "[Gateway]",
+      "containerName": "api",
+      "volumeMounts": [
+        "none"
+      ],
+      "restartPolicy": "unless-stopped"
+    },
+    {
+      "name": "web",
+      "image": "nginx",
+      "networks": [
+        "frontend",
+        "backend"
+      ],
+      "ports": [
+        "80:80"
+      ],
+      "summary": "Service web",
+      "status": "[OK]",
+      "tag": "[Service]",
+      "containerName": "web",
+      "volumeMounts": [
+        "none"
+      ],
+      "restartPolicy": "unless-stopped"
+    },
+    {
+      "name": "db",
+      "image": "postgres",
+      "networks": [
+        "frontend",
+        "backend"
+      ],
+      "ports": [
+        "5432:5432"
+      ],
+      "summary": "Service db",
+      "status": "[FAIL]",
+      "tag": "[Postgres]",
+      "containerName": "db",
+      "volumeMounts": [
+        "none"
+      ],
+      "restartPolicy": "unless-stopped"
+    },
+    {
+      "name": "redis",
+      "image": "redis",
+      "networks": [
+        "backend"
+      ],
+      "ports": [
+        "6379:6379"
+      ],
+      "summary": "Service redis",
+      "status": "[FAIL]",
+      "tag": "[Postgres]",
+      "containerName": "redis",
+      "volumeMounts": [
+        "none"
+      ],
+      "restartPolicy": "unless-stopped"
+    }
+  ],
+  "warnings": [
+    {
+      "type": "network_isolation",
+      "severity": "high",
+      "service": "db",
+      "message": "Database-like service \"db\" is exposed on the frontend network or public ports, which violates isolation best practices."
+    },
+    {
+      "type": "network_isolation",
+      "severity": "high",
+      "service": "redis",
+      "message": "Database-like service \"redis\" is exposed on the frontend network or public ports, which violates isolation best practices."
+    }
+  ],
+  "ts": 1788169058428
+}

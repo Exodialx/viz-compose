@@ -165,6 +165,28 @@ Potential next steps:
 - integrate into CI for policy enforcement
 - generate architecture reports in JSON or SARIF
 
+## What's New (TUI & workflow)
+
+A new interactive terminal UI (`node src/tui.js`) ships with this release to explore Compose stacks faster. Highlights:
+
+- Dependency Tree: browsable, collapsible view of services with ports/networks shown as children.
+- Action Menu: quick actions (1/2/3) to inspect dependencies, apply hardening (with backup + undo), and trace routes.
+- Interactive Trace: step through service routes (`n`/`p`) and highlight current hop.
+- Edit & Commit: edit service ports/networks inline, stage edits, and commit with a safe backup (`Ctrl-S`).
+- File Watch: optional auto-reload of compose files on change (toggle with `W`).
+- Search & Jump: press `/` to fuzzy-search and jump to a service.
+- Session Snapshots: save/restore TUI session state (`S`/`R`).
+- Export & Reports: export findings, logs, and snapshot reports to JSON for CI or auditing (`x`).
+- Accessibility & Logs: high-contrast mode (`m`) and a dedicated, scrollable logs pane with timestamps.
+
+Quick run:
+
+```bash
+node src/tui.js
+```
+
+Open the help inside the TUI (`h`) for the full keymap and workflow tips.
+
 ## License
 
 MIT
